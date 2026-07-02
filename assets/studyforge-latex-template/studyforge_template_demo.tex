@@ -1,0 +1,131 @@
+\documentclass[UTF8,zihao=-4,fontset=windows]{ctexart}
+
+\usepackage{studyforge-study-exam}
+\setmainfont{Times New Roman}
+\FSSetHeader{StudyForge 中文复习资料与试卷模板}
+
+\begin{document}
+
+\FSTitlePage
+  {StudyForge 中文复习资料与试卷模板}
+  {tcolorbox + ctexart 综合版}
+  {适用于课程复习、考前讲义、试卷排版、答案解析}
+  {StudyForge}
+  {2026年7月}
+  {本模板将复习资料的重点框、公式框、易错框，与试卷的填空、选择、简答和答案解析结构合并到一套样式中。}
+
+\tableofcontents
+\clearpage
+
+\section{复习资料模式}
+
+\subsection{知识点讲解}
+
+本模板推荐使用 \term{蓝色关键词} 标出核心概念，用 \exam{红色文字} 标出考试高频表述，用 \keyword{绿色文字} 标出方法或结论。普通正文保持克制，不做花哨装饰，适合打印和长时间阅读。
+
+\begin{FSKeyBox}{核心定义}
+操作系统是计算机系统中的系统软件，它管理硬件和软件资源，控制程序执行，并向用户和应用程序提供方便、安全、统一的接口。
+\end{FSKeyBox}
+
+\begin{FSWarnBox}{易错提醒}
+“并发”和“并行”不要混用。并发强调同一时间间隔内多个任务都在推进；并行强调同一时刻多个任务真的同时执行。
+\end{FSWarnBox}
+
+\begin{FSMethodBox}{答题套路}
+遇到概念题时，优先按“定义 + 作用 + 关键词 + 例子”的顺序组织答案。这样既完整，又不容易写散。
+\end{FSMethodBox}
+
+\begin{FSFormulaBox}{常用公式}
+设作业到达时间为 $A_i$，完成时间为 $F_i$，服务时间为 $S_i$，则：
+\[
+T_i=F_i-A_i,\qquad W_i=\frac{T_i}{S_i}
+\]
+其中 $T_i$ 为周转时间，$W_i$ 为带权周转时间。
+\end{FSFormulaBox}
+
+\subsection{对比表}
+
+\begin{longtable}{p{0.18\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{比较项} & \textbf{进程} & \textbf{线程} \\
+\midrule
+基本单位 & 资源分配的基本单位。 & 调度和分派的基本单位。 \\
+资源拥有 & 拥有独立地址空间和系统资源。 & 共享所属进程的大部分资源。 \\
+切换开销 & 较大。 & 较小。 \\
+\bottomrule
+\end{longtable}
+
+\subsection{考前清单}
+
+\begin{ReviewChecklist}
+  \item 背熟操作系统四大特征：并发、共享、虚拟、异步。
+  \item 能画出进程三态转换图，并说明阻塞不能直接转运行。
+  \item 会写生产者消费者问题中的 \code{empty}、\code{full}、\code{mutex}。
+  \item 会计算周转时间、带权周转时间、磁盘寻道距离。
+\end{ReviewChecklist}
+
+\section{试卷模式}
+
+\FSExamHeader
+  {操作系统原理模拟试卷}
+  {2026年春季学期}
+  {操作系统原理}
+  {计算机类、大数据类}
+  {100分钟}
+  {闭卷；满分100分；本示例只展示模板结构。}
+
+\PartTitle{一、填空题}
+
+\begin{questions}
+  \item 操作系统的两个最基本特征是 \blank 和 \blank。\QuestionScore{2}
+  \begin{solution}
+    \AnswerLabel 并发；共享。\par
+    \AnalysisLabel 并发和共享互为存在条件，是操作系统最基本的两个特征。
+  \end{solution}
+
+  \item 进程由程序段、数据段和 \wideblank 三部分组成。\QuestionScore{1}
+  \begin{solution}
+    \AnswerLabel 进程控制块（PCB）。\par
+    \AnalysisLabel PCB 是进程存在的唯一标志。
+  \end{solution}
+\end{questions}
+
+\PartTitle{二、选择题}
+
+\begin{questions}
+  \item 下列哪一种调度算法主要用于分时系统？\QuestionScore{2}
+  \begin{choices}
+    \item 先来先服务
+    \item 短作业优先
+    \item 时间片轮转
+    \item 银行家算法
+  \end{choices}
+  \begin{solution}
+    \AnswerLabel C。\par
+    \AnalysisLabel 时间片轮转通过短时间片轮流分配 CPU，能改善交互响应。
+  \end{solution}
+\end{questions}
+
+\PartTitle{三、简答题}
+
+\begin{questions}
+  \item 简述死锁产生的四个必要条件。\QuestionScore{8}
+  \begin{solution}
+    \AnswerLabel 互斥条件、请求和保持条件、不可剥夺条件、循环等待条件。\par
+    \AnalysisLabel 四个条件必须同时成立才可能发生死锁。死锁预防就是破坏其中至少一个条件。
+  \end{solution}
+\end{questions}
+
+\section{常用命令备忘}
+
+\begin{FSExampleBox}{模板命令}
+\begin{itemize}
+  \item 重点框：\code{\textbackslash begin\{FSKeyBox\}\{标题\} ... \textbackslash end\{FSKeyBox\}}
+  \item 易错框：\code{\textbackslash begin\{FSWarnBox\}\{标题\} ... \textbackslash end\{FSWarnBox\}}
+  \item 方法框：\code{\textbackslash begin\{FSMethodBox\}\{标题\} ... \textbackslash end\{FSMethodBox\}}
+  \item 公式框：\code{\textbackslash begin\{FSFormulaBox\}\{标题\} ... \textbackslash end\{FSFormulaBox\}}
+  \item 答案显示：默认显示；在导言区或正文前写 \code{\textbackslash HideAnswers} 可隐藏答案。
+\end{itemize}
+\end{FSExampleBox}
+
+\end{document}

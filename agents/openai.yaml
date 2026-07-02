@@ -1,0 +1,4 @@
+interface:
+  display_name: "StudyForge 复习试卷"
+  short_description: "从课程试卷资料生成复习与解析 PDF"
+  default_prompt: "Use $studyforge-review-skill to turn my exam papers and notes into StudyForge review and exam PDFs."
